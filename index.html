@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Chọn Bản Chiến</title>
+    <style>
+        body {
+            background: #1e3799;
+            color: white;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 20px;
+        }
+        h1 {
+            color: #f6b93b;
+            margin-bottom: 30px;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+        .card {
+            background: rgba(255,255,255,0.1);
+            padding: 25px 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            border: 2px solid rgba(255,255,255,0.2);
+            transition: all 0.3s;
+        }
+        .card:hover, .card.selected {
+            background: rgba(246, 185, 59, 0.2);
+            border-color: #f6b93b;
+            transform: scale(1.05);
+        }
+        .card-id {
+            font-size: 24px;
+            font-weight: bold;
+            color: #f6b93b;
+        }
+        .selected-display {
+            background: rgba(0,0,0,0.3);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px auto;
+            max-width: 400px;
+            font-size: 24px;
+        }
+        button {
+            background: #f6b93b;
+            color: #1e3799;
+            border: none;
+            padding: 12px 30px;
+            font-size: 18px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 10px;
+            font-weight: bold;
+        }
+        button:hover {
+            background: #e58e26;
+        }
+    </style>
+</head>
+<body>
+    <h1>🎮 CHỌN BẢN CHIẾN</h1>
+    <p>Nhấp vào một bản chiến để chọn</p>
+    
+    <div class="selected-display">
+        Đã chọn: <span id="selected">--</span>
+    </div>
+    
+    <div class="grid" id="battleGrid">
+        <!-- Các ô bản chiến sẽ được tạo bằng JavaScript -->
+    </div>
+    
+    <div>
+        <button onclick="startBattle()">BẮT ĐẦU CHIẾN</button>
+        <button onclick="randomSelect()">CHỌN NGẪU NHIÊN</button>
+    </div>
+    
+    <script>
+        // Tạo 16 ô bản chiến
+        const grid = document.getElementById('battleGrid');
+        let selected = null;
+        
+        for (let i = 1; i <= 16; i++) {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.id = 'C' + i.toString().padStart(2, '0');
+            card.innerHTML = `<div class="card-id">C${i.toString().padStart(2, '0')}</div>`;
+            
+            card.onclick = function() {
+                // Bỏ chọn tất cả
+                document.querySelectorAll('.card').forEach(c => c.classList.remove('selected'));
+                // Chọn ô này
+                this.classList.add('selected');
+                selected = this.id;
+                document.getElementById('selected').textContent = this.id;
+            };
+            
+            grid.appendChild(card);
+        }
+        
+        function startBattle() {
+            if (!selected) {
+                alert("Vui lòng chọn một bản chiến trước!");
+                return;
+            }
+            alert("Bắt đầu bản chiến: " + selected + "\nChúc bạn may mắn!");
+        }
+        
+        function randomSelect() {
+            const cards = document.querySelectorAll('.card');
+            const randomCard = cards[Math.floor(Math.random() * cards.length)];
+            randomCard.click();
+            
+            // Hiệu ứng
+            randomCard.style.transform = 'scale(1.1)';
+            setTimeout(() => {
+                randomCard.style.transform = 'scale(1.05)';
+            }, 300);
+        }
+        
+        // Chọn ngẫu nhiên khi trang tải
+        window.onload = function() {
+            setTimeout(randomSelect, 500);
+        };
+    </script>
+</body>
+  </html>
